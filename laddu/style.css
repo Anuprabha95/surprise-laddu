@@ -1,0 +1,399 @@
+
+/* Pastel blue vintage scrapbook colours */
+:root {
+    --blue: #b8d9ed;
+    --dark: #527b98;
+    --cream: #fffaf0;
+    --pink: #f4dce5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #e5f2fa;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 30px;
+    background: #91bad5;
+    color: white;
+    font-size: 15px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    background: #648eac;
+}
+
+.music {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    background: white;
+    color: var(--dark);
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #e8f5fc, #c4e0f1, #fffaf0);
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+/* Welcome screen */
+
+.welcome-card {
+    background: #ffffffb9;
+    padding: 55px 30px;
+    width: min(550px, 95%);
+    border-radius: 25px;
+    box-shadow: 0 15px 45px #648ba533;
+    animation: float 3s infinite ease-in-out;
+}
+
+.gift {
+    font-size: 85px;
+    animation: bounce 2s infinite;
+}
+
+.welcome-card h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    margin: 20px 0;
+}
+
+.welcome-card h1 span {
+    color: #91bcd8;
+    font-family: cursive;
+}
+
+.welcome-card h3 {
+    font-family: cursive;
+    margin-bottom: 25px;
+}
+
+/* Scrapbook */
+
+#book {
+    flex-direction: column;
+}
+
+.main-title {
+    font-family: cursive;
+    margin: 20px;
+}
+
+.book {
+    width: min(600px, 92vw);
+    height: min(570px, 68vh);
+    min-height: 450px;
+    position: relative;
+    perspective: 1500px;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: var(--cream);
+    border: 10px double #c4dce9;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px #527b982b;
+    overflow-y: auto;
+}
+
+.page.active {
+    display: flex;
+    animation: pageTurn .6s ease;
+}
+
+.page h2 {
+    font-size: clamp(25px, 5vw, 35px);
+    margin-bottom: 18px;
+    color: var(--dark);
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+    border: 2px solid white;
+    background: linear-gradient(145deg, #91bad5, #c5dfed);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.cover h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    font-family: cursive;
+}
+
+.cover-heart {
+    font-size: 65px;
+}
+
+.photo {
+    width: 75%;
+    height: 220px;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 8px 20px #7773;
+    transform: rotate(-3deg);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hand {
+    font-family: cursive;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 15px;
+    color: #708ba0;
+}
+
+/* Memory gallery */
+
+.gallery {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.polaroid {
+    background: white;
+    padding: 8px 8px 15px;
+    box-shadow: 0 5px 15px #7773;
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+}
+
+.polaroid p {
+    font-family: cursive;
+    margin-top: 5px;
+}
+
+/* Letter */
+
+.envelope {
+    background: #b8d9ed;
+    font-size: 25px;
+    padding: 25px;
+}
+
+.envelope p {
+    font-size: 13px;
+}
+
+.letter {
+    display: none;
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border: 1px solid #e6d9c5;
+    animation: fadeIn 1s;
+}
+
+.letter.show {
+    display: block;
+}
+
+/* Love cards */
+
+.love-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.love-cards button {
+    background: #d3e8f5;
+    color: #527b98;
+    border: 1px solid white;
+}
+
+.message {
+    min-height: 55px;
+}
+
+/* Cake */
+
+.birthday-cake {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 10px;
+    width: 170px;
+    height: 85px;
+    background: #a5cce3;
+    border-radius: 12px 12px 20px 20px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 80px;
+    width: 170px;
+    height: 30px;
+    background: #fff1e8;
+    border-radius: 50%;
+    border: 3px solid #e9cbd0;
+}
+
+.icing {
+    position: absolute;
+    bottom: 65px;
+    left: 15px;
+    width: 140px;
+    height: 20px;
+    background: #fff1e8;
+    border-radius: 50%;
+}
+
+.flame {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 83px;
+    font-size: 30px;
+    animation: bounce .8s infinite;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 20px;
+}
+
+/* Final surprise */
+
+#final {
+    background: radial-gradient(circle, white, #d1e9f7, #a9cce2);
+}
+
+.final-content {
+    max-width: 650px;
+    width: 100%;
+}
+
+.final-content h1 {
+    font-size: clamp(40px, 8vw, 65px);
+    font-family: cursive;
+}
+
+.final-content h2 {
+    margin: 15px;
+}
+
+.final-photo {
+    width: min(430px, 90%);
+    height: 300px;
+    padding: 10px;
+    background: white;
+    margin: 25px auto;
+    box-shadow: 0 15px 40px #527b9844;
+    overflow: hidden;
+}
+
+.final-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoom 12s infinite alternate;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pageTurn {
+    from {
+        opacity: 0;
+        transform: rotateY(-15deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0);
+    }
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+@media(max-width: 500px) {
+    .book {
+        min-height: 480px;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    .polaroid img {
+        height: 90px;
+    }
+
+    .hand {
+        font-size: 15px;
+    }
+}

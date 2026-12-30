@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Anniversary Magic ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="window.open('https://youtu.be/GJSI61PvN9I?si=m510Sk9DmI3zW4mw', '_blank')">♫ Music</button>
+
+<!-- Welcome Screen -->
+<section id="welcome" class="screen active">
+    <div class="welcome-card">
+        <div class="gift">🎁</div>
+        <p>Our Fifth Month Anniversary Today!</p>
+        <h1>A Little ANNIVERSARY GIFT <span>Magic</span></h1>
+        <h3>A Scrapbook Made With Love ♡</h3>
+        <button onclick="openBook()">Open Your Surprise 💌</button>
+    </div>
+</section>
+
+<!-- Scrapbook -->
+<section id="book" class="screen">
+    <h1 class="main-title">Our Little Memory Book ♡</h1>
+
+    <div class="book">
+
+        <!-- PAGE 1 -->
+        <div class="page active">
+            <div class="cover">
+                <p>✧ A SPECIAL EDITION ✧</p>
+                <h1>A Little Book<br>Of Memories</h1>
+                <div class="cover-heart">♡</div>
+                <h3>Made With Love</h3>
+                <p>Forever memories and beautiful moments.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="page">
+            <h2>Happy 5th Month Anniversary My Love! ❤️🥹</h2>
+            <div class="photo">
+                <img src="images.photos1.jpg.jpeg" alt="Anniversary memory">
+            </div>
+            <p class="hand">
+                May Our life always be filled with happiness,
+                laughter, beautiful memories and endless love.
+                You deserve all the magic in this world. ♡
+            </p>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div class="page">
+            <h2>Our Memories 📸</h2>
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="images.photos2.jpg.jpeg" alt="Memory 1">
+                    <p>Sweet moments ♡</p>
+                </div>
+                <div class="polaroid">
+                    <img src="images.photos3.jpg.jpeg" alt="Memory 2">
+                    <p>Beautiful days ✨</p>
+                </div>
+                <div class="polaroid">
+                    <img src="images.photos4.jpg.jpeg" alt="Memory 3">
+                    <p>Forever memories</p>
+                </div>
+                <div class="polaroid">
+                    <img src="images.photos5.jpg.jpeg" alt="Memory 4">
+                    <p>My favourite moments</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div class="page">
+            <h2>A Special Letter 💌</h2>
+
+            <div class="envelope" onclick="openLetter()">
+                <div class="envelope-icon">💌</div>
+                <p>Click to open</p>
+            </div>
+
+            <div id="letter" class="letter">
+                <p class="hand">Every moment with you is special, and every memory we create means so much to me. We may have little fights, misunderstandings, and ups and downs, but nothing changes how precious you are to me. Thank you for being my happiness, my comfort, and my favourite person. I hope we continue growing together, choosing each other, and making beautiful memories. No matter what comes our way, I wish to have you by my side through every chapter of life. Here's to us and many more beautiful anniversaries together. I love you more than words can ever explain! ❤️🫂</p>
+                <p id="typing" class="hand"></p>
+                <p class="hand">With lots of love ♡</p>
+            </div>
+        </div>
+
+        <!-- PAGE 5 -->
+        <div class="page">
+            <h2>Little Things I Love ♡</h2>
+            <p class="hand">Tap each heart to discover a little message.</p>
+
+            <div class="love-cards">
+                <button onclick="showLove('Your beautiful smile makes every moment special! ♡')">
+                    💗 Your Smile
+                </button>
+
+                <button onclick="showLove('Every little memory is precious! ✨')">
+                    💙 Our Memories
+                </button>
+
+                <button onclick="showLove('Your kind heart makes the world beautiful! 🌸')">
+                    🌷 Your Heart
+                </button>
+
+                <button onclick="showLove('You are special just the way you are!')">
+                    🦋 Simply You
+                </button>
+            </div>
+
+            <p id="loveMessage" class="hand message"></p>
+        </div>
+
+        <!-- PAGE 6 -->
+        <div class="page">
+            <h2>Make A love 😍 </h2>
+
+            <div class="birthday-cake">
+                <div class="flame">🔥</div>
+                <div class="icing"></div>
+                <div class="cake-top"></div>
+                <div class="cake-bottom"></div>
+            </div>
+
+            <h3 class="hand">Close your eyes and make a wish!</h3>
+
+            <button onclick="finalSurprise()">
+                Reveal Final Surprise ✨
+            </button>
+        </div>
+
+    </div>
+
+    <div class="navigation">
+        <button onclick="previousPage()">❮ Previous</button>
+        <span id="pageNumber">1 / 6</span>
+        <button onclick="nextPage()">Next ❯</button>
+    </div>
+</section>
+
+<!-- Final  Screen -->
+<section id="final" class="screen">
+    <div class="final-content">
+        <h1>Happy Anniversary ❤️</h1>
+        <h2>My Favourite Person 💙</h2>
+
+        <div class="final-photo">
+            <img src="images.photos6.jpg.jpeg" alt="Favourite anniversary photo">
+        </div>
+
+        <p class="hand">
+            I never knew one person could bring so much happiness into my life until you came along. You make my ordinary days feel special just by being a part of them. Thank you for every smile, every little effort, every laugh, and every beautiful memory. Even when things aren't perfect, I hope we never stop understanding each other and holding on to what we have. I don't know what the future holds, but I know I want to create many more memories with you. Let's keep making our little world more beautiful, one day at a time. Forever grateful for us. I love you so much! ❤️🌷
+        </p>
+
+        <button onclick="restart()">Read Again ↺</button>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
